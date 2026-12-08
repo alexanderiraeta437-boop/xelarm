@@ -1,0 +1,64 @@
+Rol: Actúa como Arquitecto Frontend Senior y Diseñador UI/UX especialista en productos digitales de alto impacto.
+
+Contexto del Proyecto:
+Estamos trabajando dentro de la carpeta local `XELARM - Alarma y mas`. Construye desde cero la aplicación web de **Xelarm** (producto oficial de **Xela** — lema de marca: *"Innovación que te protege"* / *"Tu seguridad, en tus manos"*).
+Esta entrega corresponde al **PASO 1: Web Pública Completa, Demo Visual Interactiva (Luna + Dial Circular), Soporte Bilingüe (ES/EN) y Sistema Legal Extenso**, dejando la estructura modular de carpetas preparada para conectar en fases posteriores la autenticación/sincronización (Paso 2) y el empaquetado Android con Capacitor (Paso 3).
+
+1. STACK TÉCNICO Y ESTRUCTURA
+- Framework: Next.js (App Router) + TypeScript + Tailwind CSS + `lucide-react`.
+- Arquitectura limpia y escalable:
+  * `/src/i18n/` (diccionario completo de traducciones `es.ts` y `en.ts` con contexto React para cambio instantáneo de idioma `ES | EN` sin recargar).
+  * `/src/components/visuals/` (componentes gráficos 100% en código SVG interactivo: `CrescentMoonSVG.tsx` y `CircularSleepDial.tsx`).
+  * `/src/components/legal/` (`CookieBanner.tsx` persistente y modal/páginas legales).
+  * `/src/app/terminos/page.tsx`, `/src/app/privacidad/page.tsx`, `/src/app/cookies/page.tsx`.
+  * `/src/app/login/page.tsx` y `/src/app/registro/page.tsx` (interfaces funcionales con validación en tiempo real y checkbox legal obligatorio, listas para conectar backend en Paso 2).
+
+2. IDENTIDAD VISUAL, PALETA Y TIPOGRAFÍA
+- Personalidad: Tecnología moderna, precisión y puntualidad, seguridad, confianza y experiencia premium.
+- Paleta de colores estricta:
+  * Fondo principal: Negro profundo (`#07060E`) con nebulosas radiales sutiles en púrpura oscuro (`#1A103C`).
+  * Paneles translúcidos (Glassmorphism oscuro): `rgba(24, 20, 42, 0.65)` con `backdrop-filter: blur(18px)` y borde fino `1px solid rgba(139, 92, 246, 0.25)`.
+  * Color principal (marca y elementos activos): Violeta eléctrico (`#7C3AED` y `#8B5CF6`).
+  * Color secundario (acciones clave, CTA principal, toggles activos): Magenta vibrante (`#D946EF` y `#EC4899`).
+  * Texto principal: Blanco puro (`#FFFFFF`) | Texto secundario: Lavanda grisáceo suave (`#B4B0C8`).
+- Tipografía:
+  * Títulos y UI: `'Space Grotesk'` o `'Plus Jakarta Sans'` (geométrica moderna con carácter tecnológico).
+  * Relojes, horas y diales: `'JetBrains Mono'` con `font-variant-numeric: tabular-nums` obligatorio para precisión absoluta sin saltos de ancho.
+
+3. GRÁFICOS PERSONALIZADOS EN CÓDIGO (SVG + MATEMÁTICAS)
+No uses imágenes estáticas ni PNG externos para la luna o el reloj. Programa ambos componentes vectoriales para que luzcan exactamente como una app nativa de gama alta:
+- **Luna Creciente y Estrellas (`CrescentMoonSVG.tsx`):**
+  * Dibuja una luna creciente estilizada en `<svg>` usando `<path>` con `<linearGradient>` de violeta eléctrico (`#8B5CF6`) a magenta (`#EC4899`), resplandor exterior (`feGaussianBlur`) y destellos/estrellas de 4 puntas alrededor con brillo orbital suave.
+- **Dial Circular Interactivo de Sueño y Alarma (`CircularSleepDial.tsx`):**
+  * Crea un dial circular SVG interactivo de 24 horas/12 horas con marcas horarias (`12, 3, 6, 9` y subdivisiones), pista circular oscura y un arco activo con degradado violeta-magenta (`stroke-dasharray` / `stroke-dashoffset`).
+  * Incluye dos controles arrastrables en los extremos del arco (ícono de Luna para hora de dormir y Campana para despertar) calculando el ángulo con `Math.atan2` en eventos `onPointerMove` / `onTouchMove`, actualizando en tiempo real las horas totales de sueño (ej. `07 hr 30 min`) en el centro del dial para que los visitantes prueben la experiencia en la misma landing page.
+
+4. ANIMACIONES FLUIDAS Y ÚNICAS (SIN FADE-INS GENÉRICOS)
+- Evita desvanecidos planos (`opacity: 0 -> 1`). Implementa:
+  * **Dibujo vectorial progresivo:** Los trazos SVG del escudo de Xelarm, la luna y el dial circular se dibujan mediante `stroke-dashoffset` al entrar en vista.
+  * **Revelado cinético con recorte:** Las tarjetas y encabezados aparecen mediante desplazamiento corto + `clip-path: inset(...)` usando curvas elásticas `cubic-bezier(0.22, 1, 0.36, 1)`.
+  * **Micro-interacciones físicas:** Botones CTA con brillo especular al pasar el cursor, interruptores (toggles) con resorte táctil y estrellas de fondo con parallax sutil al mover el ratón, respetando `prefers-reduced-motion`.
+
+5. SECCIONES Y FUNCIONALIDAD DEL PASO 1 (WEB SIN SESIÓN)
+- **Navbar Translúcida Fija:** Logo SVG de **Xela** + **Xelarm**, enlaces (`Inicio`, `Acerca de Xela`, `Características`, `Descargar Xelarm`), selector de idioma instantáneo (`ES | EN`), botón `Iniciar sesión` y botón magenta `Crear cuenta`. Menú hamburguesa animado en móvil.
+- **Hero Principal Impactante:**
+  * Título: *"Xelarm — Alarmas inteligentes, siempre contigo"* / *"Tu seguridad, en tus manos"*.
+  * Dos mockups interactivos en vivo lado a lado (uno mostrando la vista nocturna con la Luna SVG y el otro con el Dial Circular interactivo que el usuario puede arrastrar).
+  * Botón principal magenta: `Descargar APK v1.0.0` (abre un modal detallado con requisitos de Android, tamaño, versión y guía paso a paso para instalar el APK) + botón secundario `Crear cuenta gratis`.
+- **Sección "Acerca de Xela":** Historia, misión de seguridad y puntualidad digital de Xela, y pilares de arquitectura (Cifrado, Sincronización en la nube y Bajo consumo de batería).
+- **Sección "Características Principales" + Tabla Comparativa Web vs. Android APK:**
+  * Tarjetas translúcidas con iconos minimalistas: Alarmas personalizables, Notificaciones en tiempo real, Sincronización multidispositivo, Máxima seguridad, Interfaz moderna y Disponible en Web y APK.
+  * Tabla comparativa clara entre **Versión Web** (Información de Xela, Descargar APK, Crear cuenta, Consultar alarmas, Estado de sincronización) y **App Android APK** (Todas las anteriores + Crear/modificar alarmas, Cronómetro, Temporizador, Calendario, Recordatorios, Estadísticas y Notificaciones locales).
+- **Pantallas de Registro (`Crear cuenta`) e Inicio de Sesión (`Iniciar sesión`):**
+  * Formularios completos con validación de correo, fuerza de contraseña y mostrar/ocultar clave.
+  * En **Crear cuenta**, incluye un **checkbox obligatorio** sin marcar por defecto: *"He leído y acepto los Términos y Condiciones, la Política de Privacidad y la Política de Cookies de Xela / Xelarm"* (con enlaces directos que abren cada documento). El botón de registro permanece deshabilitado hasta marcarlo.
+
+6. SISTEMA LEGAL EXTENSO Y CUMPLIMIENTO (ESPAÑOL E INGLÉS)
+Redacta contenido legal real, serio, extenso y bien estructurado (nunca Lorem Ipsum), traducido tanto al Español como al Inglés:
+- **Banner de Cookies (`CookieBanner.tsx`):** Aparece en la parte inferior en la primera visita con opciones para *"Aceptar todas"*, *"Solo esenciales"* y *"Personalizar cookies"* (modal con switches para Cookies Técnicas/Sesión, Preferencias de Idioma y Analítica), guardando la elección en `localStorage` y permitiendo reabrir la configuración desde el footer.
+- **Términos y Condiciones (`/terminos`):** Secciones detalladas sobre Objeto del servicio Xelarm, Registro y seguridad de cuenta Xela ID, Propiedad intelectual de Xela, Uso permitido, Disponibilidad del servicio y **Cláusula explícita de limitación de responsabilidad** respecto a alarmas críticas, fallos de batería, modo ahorro de energía o permisos del sistema operativo Android, Modificaciones y Legislación aplicable.
+- **Política de Privacidad (`/privacidad`):** Responsable del tratamiento (Xela), Datos recopilados (correo electrónico, identificador de usuario, horarios de alarmas sincronizadas y preferencias), Finalidad del tratamiento, Cifrado y seguridad de almacenamiento, Derechos del usuario (acceso, rectificación, eliminación definitiva de cuenta y datos) y Retención de datos.
+- **Política de Cookies (`/cookies`):** Qué son las cookies y el almacenamiento local (`localStorage`), tabla detallada con cada cookie/clave usada por Xelarm, su finalidad, duración y cómo desactivarlas en cada navegador.
+
+7. ENTREGA
+Genera todos los archivos necesarios dentro de `XELARM - Alarma y mas`, verifica que no existan errores de TypeScript ni enlaces rotos, y deja la web lista para levantarse con `npm run dev` y verse espectacular tanto en computadora como en teléfono móvil.
